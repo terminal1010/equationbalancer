@@ -1,0 +1,317 @@
+/* ===== Global ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Roboto', Arial, sans-serif;
+  background: #0b0f1a; /* deep blue background */
+  color: #00ffff; /* neon blue text */
+  display: flex;
+  flex-direction: column; /* sticky footer layout */
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+  text-shadow: 0 0 3px #00ffff; /* toned-down glow */
+}
+
+/* ===== Container ===== */
+.container {
+  background: #0d122b; /* darker container */
+  max-width: 900px;
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 0 10px #00ffff inset; /* subtle inner glow */
+  padding: 30px;
+  margin: 20px auto 0;
+  flex: 1;
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+  color: #00ffff;
+}
+
+/* ===== Header ===== */
+/* ===== Header ===== */
+header.header {
+  display: flex;
+  justify-content: space-between; /* logo left, button right */
+  align-items: center;
+  position: relative;
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 0 20px;
+}
+
+/* Logo (Left) */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-img {
+  height: 50px;
+  width: auto;
+  filter: drop-shadow(0 0 6px #00ffff);
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.logo-img:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 12px #00ffff);
+}
+
+/* Centered Site Title */
+.header-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.site-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #00ffff;
+  text-shadow: 0 0 3px #00ffff;
+}
+
+.tagline {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #66ffff;
+  text-shadow: 0 0 2px #66ffff;
+}
+
+/* Dark Mode Button (Right) */
+header button#darkModeToggle {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: linear-gradient(145deg,#00ffff,#00aaff);
+  color: #000;
+  box-shadow: 0 0 6px #00ffff;
+}
+
+header button#darkModeToggle:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 12px #00ffff;
+}
+
+
+/* ===== Responsive Header ===== */
+@media (max-width: 600px) {
+  header.header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .logo-text .site-title {
+    font-size: 1.4rem;
+  }
+
+  .logo-text .tagline {
+    font-size: 0.8rem;
+  }
+
+  header button#darkModeToggle {
+    align-self: flex-end;
+    margin-top: 5px;
+  }
+}
+
+/* ===== Textarea ===== */
+textarea {
+  width: 100%;
+  height: 100px;
+  padding: 12px;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #00ffff;
+  box-shadow: inset 0 0 6px #00ffff;
+  resize: vertical;
+  background: #0b0f1a;
+  color: #00ffff;
+  transition: background 0.3s, color 0.3s, border 0.3s;
+}
+
+/* ===== Buttons ===== */
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 5px;
+  background: linear-gradient(145deg,#00ffff,#00aaff);
+  color: #000;
+  box-shadow: 0 0 6px #00ffff;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: linear-gradient(145deg,#00aaff,#00ffff);
+  transform: translateY(-2px);
+  box-shadow: 0 0 12px #00ffff;
+}
+
+/* ===== Controls ===== */
+.controls {
+  margin-top: 15px;
+}
+
+/* ===== Result & History ===== */
+.result, .history {
+  border-radius: 10px;
+  padding: 15px 20px;
+  margin-top: 20px;
+  background: #0d122b;
+  box-shadow: 0 0 6px #00ffff inset;
+  color: #00ffff;
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+.history {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.error {
+  color: #ff5555;
+  font-weight: 700;
+  background: rgba(255,0,0,0.1);
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+.note {
+  font-size: 13px;
+  color: #66ffff;
+  font-style: italic;
+  margin-top: 15px;
+}
+
+sub {
+  font-size: 0.75em;
+  vertical-align: sub;
+}
+
+#preview {
+  margin-top: 10px;
+  color: #66ffff;
+  font-style: italic;
+}
+
+/* ===== Dark Mode ===== */
+body.dark-mode {
+  background: #1e1e1e;
+  color: #f0f0f0;
+}
+
+body.dark-mode .container {
+  background: #2a2a2a;
+  color: #f0f0f0;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+body.dark-mode textarea {
+  background: #3a3a3a;
+  color: #f0f0f0;
+  border: 1px solid #555;
+}
+
+body.dark-mode .result, body.dark-mode .history {
+  background: #333;
+  color: #f0f0f0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+body.dark-mode button {
+  background: linear-gradient(145deg, #444, #666);
+  color: #fff;
+  box-shadow: 0 0 5px #444;
+}
+
+/* ===== Colored Atoms ===== */
+.atom-H { color: #ff6666; }
+.atom-O { color: #ff9933; }
+.atom-C { color: #333333; }
+.atom-N { color: #3399ff; }
+.atom-Fe { color: #ffcc33; }
+
+/* ===== Footer ===== */
+footer {
+  text-align: center;
+  padding: 15px 20px;
+  background: #0d122b;
+  color: #00ffff;
+  border-top: 1px solid #00ffff;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  text-shadow: 0 0 3px #00ffff;
+  transition: background 0.3s, color 0.3s;
+}
+
+footer a {
+  color: #00ffff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+body.dark-mode footer {
+  background: #2a2a2a;
+  color: #f0f0f0;
+}
+
+body.dark-mode footer a {
+  color: #ffd700;
+}
+
+
+
+
+
+
+.quotes-section {
+  margin-top: 30px;
+  padding: 15px 20px;
+  background: #0d122b; /* matches container */
+  border-radius: 10px;
+  box-shadow: 0 0 6px #00ffff inset;
+}
+
+.quotes-section h2 {
+  text-align: center;
+  color: #00ffff;
+  text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff;
+  margin-bottom: 10px;
+}
+
+#quoteDisplay {
+  font-style: italic;
+  text-align: center;
+  color: #00ffff;
+  text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff;
+  opacity: 1;
+  transition: opacity 1s ease-in-out;
+  animation: neonFlicker 2s infinite alternate;
+}
+
+@keyframes neonFlicker {
+  0%, 100% { text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff; }
+  50% { text-shadow: 0 0 8px #00ffff, 0 0 15px #00ffff; }
+}
+
+

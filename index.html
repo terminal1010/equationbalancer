@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chemical Equation Balancer</title>
+  <meta name="description" content="An interactive chemical equation balancer that helps you balance reactions quickly and accurately.">
+  <meta name="keywords" content="chemical equation, balancer, chemistry, molecules, reaction, formula">
+  <meta name="author" content="Your Name">
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Roboto+Mono&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    
+    <!-- Header with logo and dark mode toggle -->
+    <header class="header">
+      <!-- Left: Logo -->
+      <div class="logo">
+        <img src="logo.png" alt="EdTechX Logo" class="logo-img">
+      </div>
+
+      <!-- Center: Site title + tagline -->
+      <div class="header-center">
+        <span class="site-title">EdTechX</span>
+        <br>
+        <span class="tagline">Think.Question.Solve</span>
+      </div>
+
+      <!-- Right: Dark mode toggle -->
+      <button id="darkModeToggle" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+    </header>
+
+    <h1>Chemical Equation Balancer</h1>
+    <p>Type an unbalanced chemical equation and click <strong>Balance</strong>.</p>
+
+    <textarea id="input">Fe + O2 -> Fe2O3</textarea>
+    <div id="preview">Preview: Fe + O<sub>2</sub> -> Fe<sub>2</sub>O<sub>3</sub></div>
+
+    <div class="controls">
+      <button type="button" onclick="balance()">Balance</button>
+      <button type="button" onclick="clearAll()">Clear</button>
+      <button type="button" onclick="setExample('H2 + O2 -> H2O')">H2 + O2</button>
+      <button type="button" onclick="setExample('Fe + O2 -> Fe2O3')">Fe + O2</button>
+      <button type="button" onclick="setExample('C3H8 + O2 -> CO2 + H2O')">Combustion</button>
+    </div>
+
+    <div class="result" id="resultBox">
+      <strong>Result:</strong>
+      <div id="output">No result yet. Click Balance.</div>
+    </div>
+
+    <div class="history">
+      <strong>History</strong>
+      <ul id="history"></ul>
+    </div>
+
+    <div class="note">
+      Notes: This balancer assumes molecular formulas with element symbols and numeric subscripts. 
+      It does not handle states (s, l, g, aq) or reaction conditions in the input—remove them before balancing.
+    </div>
+
+    <!-- ===== Science Quotes Inside Container ===== -->
+    <div class="quotes-section">
+      <h2>Science Quotes</h2>
+      <p id="quoteDisplay" class="quote">"Science is a way of thinking much more than it is a body of knowledge." – Carl Sagan</p>
+    </div>
+
+  </div> <!-- end of container -->
+
+  <footer>
+    <p>© 2025 EdTechX Science Hub | Built for Science Lovers</p>
+    <p><a href="contact.html">Contact</a></p>
+  </footer>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
